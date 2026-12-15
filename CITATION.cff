@@ -8,10 +8,9 @@ authors:
     given-names: "To be filled"
 license: "MIT"
 repository-code: "https://github.com/xuejiahui47-spec/inverse-pinn-reliability"
+doi: "10.5281/zenodo.25230246"
 keywords:
   - physics-informed neural networks
   - inverse problems
   - identifiability
   - experimental design
-# After Zenodo release, add:
-# doi: "10.5281/zenodo.<id>"

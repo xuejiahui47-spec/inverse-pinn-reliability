@@ -1,6 +1,14 @@
 # Publish the code on GitHub and obtain a Zenodo DOI
 
-## 0. What is already prepared
+> **Done (2026-12-15).**  Repository:
+> <https://github.com/xuejiahui47-spec/inverse-pinn-reliability>.
+> Release `v1.0.0` (commit `2ad01a4`) is archived on Zenodo:
+> version DOI <https://doi.org/10.5281/zenodo.25230246>,
+> concept DOI <https://doi.org/10.5281/zenodo.25230245>.
+> The archived metadata still uses the placeholder author in `CITATION.cff`;
+> update the author list and publish a new version if required.
+
+## 0. What was prepared
 
 - `code_release/` — clean release tree (about 20 MB, no `.venv`, no `.pyc`, no checkpoints);
 - `code_release.zip` — compressed copy for upload;
@@ -56,18 +64,21 @@ versions.
 
 ## 5. Fill the DOI
 
-Replace in the manuscript and `code_release/CITATION.cff`:
+This step is complete for the working tree:
 
 ```text
-https://github.com/<user>/inverse-pinn-reliability
-https://doi.org/10.5281/zenodo.<id>
+https://github.com/xuejiahui47-spec/inverse-pinn-reliability
+https://doi.org/10.5281/zenodo.25230246
 ```
 
-Then rebuild the paper and the cover letter.
+The URL and version DOI are now in the manuscripts, cover letter, title page,
+`README.md` and `CITATION.cff`.  The `v1.0.0` tag and Zenodo archive remain at
+commit `2ad01a4`; later metadata edits live on `main`.
 
-## 6. Before publishing the repository
+## 6. Before publishing a new version
 
 - Confirm the license (the prepared default is MIT);
-- Confirm author names in `CITATION.cff`;
+- Confirm author names in `CITATION.cff` (the `v1.0.0` archive currently uses
+  the placeholder author entry);
 - Do not add `.pt`, `.venv`, `PINNacle`, or private data;
 - Keep the JSON logs in `runs/`; they are already included.

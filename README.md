@@ -66,13 +66,17 @@ Additional commands and the full B experiment queue are in
 
 ## Citation
 
-Fill in `CITATION.cff` (authors, repository URL, version DOI) after creating the
-GitHub release and Zenodo archive.  A suggested paper statement is:
+The archived release is available at
+<https://doi.org/10.5281/zenodo.25230246> (v1.0.0; concept DOI
+`10.5281/zenodo.25230245`).  A suggested paper statement is:
 
 ```text
 The code and data are available at https://github.com/xuejiahui47-spec/inverse-pinn-reliability
-and archived at https://doi.org/10.5281/zenodo.<id> (v1.0.0).
+(tag v1.0.0) and archived at https://doi.org/10.5281/zenodo.25230246.
 ```
+
+`CITATION.cff` still carries a placeholder author entry; replace it with the
+final author list before the paper submission is finalized.
 
 ## License
 
