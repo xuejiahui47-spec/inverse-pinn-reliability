@@ -1,0 +1,30 @@
+device=cuda pde=convection_inverse k=1 dt=0.0001 n_obs=20 noise=0 params=527,361
+[   0/500] res=1.176e+00 bc=1.988e-01 data=4.396e-01 beta_hat=0.15854 wall=0.9s
+[  50/500] res=1.100e-03 bc=6.388e-05 data=4.683e-06 beta_hat=5.00269 wall=76.2s
+[ 100/500] res=5.541e-05 bc=3.403e-06 data=3.529e-07 beta_hat=5.00075 wall=155.0s
+[ 150/500] res=1.075e-05 bc=4.306e-07 data=7.809e-08 beta_hat=5.00016 wall=233.5s
+[ 200/500] res=5.396e-06 bc=1.857e-07 data=5.891e-09 beta_hat=5.00001 wall=288.2s
+[ 250/500] res=5.396e-06 bc=1.857e-07 data=5.891e-09 beta_hat=5.00001 wall=291.8s
+[ 300/500] res=5.396e-06 bc=1.857e-07 data=5.891e-09 beta_hat=5.00001 wall=295.5s
+[ 350/500] res=5.396e-06 bc=1.857e-07 data=5.891e-09 beta_hat=5.00001 wall=299.2s
+[ 400/500] res=5.396e-06 bc=1.857e-07 data=5.891e-09 beta_hat=5.00001 wall=302.9s
+[ 450/500] res=5.396e-06 bc=1.857e-07 data=5.891e-09 beta_hat=5.00001 wall=306.6s
+[ 499/500] res=5.396e-06 bc=1.857e-07 data=5.891e-09 beta_hat=5.00001 wall=310.2s
+{
+  "pde": "convection_inverse",
+  "model": "pinn",
+  "seed": 0,
+  "k": 1,
+  "dt": 0.0001,
+  "true_beta": 5.0,
+  "beta_hat": 5.000013828277588,
+  "relative_beta_error": 2.765655517578125e-06,
+  "relative_L1": 0.0002647450118944766,
+  "relative_L2": 0.00030931948322034314,
+  "n_obs": 20,
+  "noise": 0.0,
+  "data_weight": 10.0,
+  "iters": 500,
+  "total_wall_s": 310.32919350000157,
+  "mean_calls_step": 9.18
+}

@@ -1,0 +1,17 @@
+# Python / local environments
+.venv/
+__pycache__/
+*.pyc
+
+# Large artifacts (use Zenodo/data archive for these)
+*.pt
+*.pth
+*.whl
+*.ckpt
+PINNacle/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+{
+  "pde": "convection",
+  "method": "classical_least_squares",
+  "seed": 1,
+  "noise": 0.05,
+  "n_obs": 20,
+  "true_parameter": 5.0,
+  "parameter_hat": 4.9911917549877804,
+  "relative_parameter_error": 0.0017616490024439102,
+  "relative_L1": 0.004404115500483871,
+  "relative_L2": 0.0050981303960134314,
+  "failure": false,
+  "wall_s": 0.1594630000035977
+}

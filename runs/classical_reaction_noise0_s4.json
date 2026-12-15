@@ -1,0 +1,14 @@
+{
+  "pde": "reaction",
+  "method": "classical_least_squares",
+  "seed": 4,
+  "noise": 0.0,
+  "n_obs": 20,
+  "true_parameter": 5.0,
+  "parameter_hat": 4.999931400235681,
+  "relative_parameter_error": 1.3719952863766594e-05,
+  "relative_L1": 5.5533147108664334e-06,
+  "relative_L2": 7.122922648013474e-06,
+  "failure": false,
+  "wall_s": 0.04482029999780934
+}

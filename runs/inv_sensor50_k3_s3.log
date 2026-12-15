@@ -1,0 +1,29 @@
+device=cuda pde=reaction_inverse k=3 dt=0.0001 n_obs=50 noise=0 params=453,561
+[   0/500] res=1.061e-01 bc=3.043e-03 data=1.588e-02 k_hat=0.99981 wall=3.8s
+[  50/500] res=1.924e-04 bc=1.677e-06 data=2.738e-06 k_hat=4.98478 wall=167.5s
+[ 100/500] res=1.924e-04 bc=1.677e-06 data=2.738e-06 k_hat=4.98478 wall=268.2s
+[ 150/500] res=1.924e-04 bc=1.677e-06 data=2.738e-06 k_hat=4.98478 wall=369.1s
+[ 200/500] res=1.924e-04 bc=1.677e-06 data=2.738e-06 k_hat=4.98478 wall=470.0s
+[ 250/500] res=1.924e-04 bc=1.677e-06 data=2.738e-06 k_hat=4.98478 wall=571.1s
+[ 300/500] res=1.924e-04 bc=1.677e-06 data=2.738e-06 k_hat=4.98478 wall=671.9s
+[ 350/500] res=1.924e-04 bc=1.677e-06 data=2.738e-06 k_hat=4.98478 wall=773.0s
+[ 400/500] res=1.924e-04 bc=1.677e-06 data=2.738e-06 k_hat=4.98478 wall=873.9s
+[ 450/500] res=1.924e-04 bc=1.677e-06 data=2.738e-06 k_hat=4.98478 wall=975.7s
+[ 499/500] res=1.924e-04 bc=1.677e-06 data=2.738e-06 k_hat=4.98478 wall=1074.7s
+{
+  "pde": "reaction_inverse",
+  "seed": 3,
+  "k": 3,
+  "dt": 0.0001,
+  "true_k": 5.0,
+  "k_hat": 4.984779357910156,
+  "relative_k_error": 0.00304412841796875,
+  "relative_L1": 0.002765600136551967,
+  "relative_L2": 0.0031323026538299225,
+  "n_obs": 50,
+  "noise": 0.0,
+  "data_weight": 10.0,
+  "iters": 500,
+  "total_wall_s": 1074.8231696000003,
+  "mean_calls_step": 12.454
+}
