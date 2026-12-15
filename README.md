@@ -75,8 +75,7 @@ The code and data are available at https://github.com/xuejiahui47-spec/inverse-p
 (tag v1.0.0) and archived at https://doi.org/10.5281/zenodo.25230246.
 ```
 
-`CITATION.cff` still carries a placeholder author entry; replace it with the
-final author list before the paper submission is finalized.
+Author metadata: Jiahui Xue, Xiamen University.
 
 ## License
 

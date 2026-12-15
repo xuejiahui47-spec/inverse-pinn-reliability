@@ -5,8 +5,9 @@
 > Release `v1.0.0` (commit `2ad01a4`) is archived on Zenodo:
 > version DOI <https://doi.org/10.5281/zenodo.25230246>,
 > concept DOI <https://doi.org/10.5281/zenodo.25230245>.
-> The archived metadata still uses the placeholder author in `CITATION.cff`;
-> update the author list and publish a new version if required.
+> Zenodo record metadata was updated in place to list Jiahui Xue (Xiamen
+> University) as author; the version DOI is unchanged.  The `v1.0.0` tag still
+> points to commit `2ad01a4`; the corrected `CITATION.cff` lives on `main`.
 
 ## 0. What was prepared
 
@@ -78,7 +79,6 @@ commit `2ad01a4`; later metadata edits live on `main`.
 ## 6. Before publishing a new version
 
 - Confirm the license (the prepared default is MIT);
-- Confirm author names in `CITATION.cff` (the `v1.0.0` archive currently uses
-  the placeholder author entry);
+- Confirm author names in `CITATION.cff` (now Jiahui Xue, Xiamen University);
 - Do not add `.pt`, `.venv`, `PINNacle`, or private data;
 - Keep the JSON logs in `runs/`; they are already included.
