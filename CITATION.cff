@@ -10,6 +10,7 @@ authors:
     orcid: "https://orcid.org/0009-0008-2008-2564"
 license: "MIT"
 repository-code: "https://github.com/xuejiahui47-spec/inverse-pinn-reliability"
+doi: "10.5281/zenodo.25234159"
 keywords:
   - physics-informed neural networks
   - inverse problems

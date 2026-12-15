@@ -2,13 +2,14 @@
 
 > **Done (2026-12-15).**  Repository:
 > <https://github.com/xuejiahui47-spec/inverse-pinn-reliability>.
-> Release `v1.0.0` (commit `2ad01a4`) is archived on Zenodo:
-> version DOI <https://doi.org/10.5281/zenodo.25230246>,
+> Release `v1.1.0` (commit `6046cab`) is archived on Zenodo:
+> version DOI <https://doi.org/10.5281/zenodo.25234159>,
 > concept DOI <https://doi.org/10.5281/zenodo.25230245>.
-> Zenodo record metadata was updated in place to list Jiahui Xue (Xiamen
-> University, ORCID 0009-0008-2008-2564) as author; the version DOI is
-> unchanged.  The `v1.0.0` tag still points to commit `2ad01a4`; the corrected
-> `CITATION.cff` lives on `main`.
+> The earlier `v1.0.0` release (commit `2ad01a4`) remains archived at
+> <https://doi.org/10.5281/zenodo.25230246>.  Both Zenodo records list
+> Jiahui Xue (Xiamen University, ORCID 0009-0008-2008-2564) as author.
+> Release `v1.1.0` adds the Paper 1 forward benchmark archive and the Paper 3
+> figure-generation script.
 
 ## 0. What was prepared
 
@@ -70,12 +71,12 @@ This step is complete for the working tree:
 
 ```text
 https://github.com/xuejiahui47-spec/inverse-pinn-reliability
-https://doi.org/10.5281/zenodo.25230246
+https://doi.org/10.5281/zenodo.25234159
 ```
 
-The URL and version DOI are now in the manuscripts, cover letter, title page,
-`README.md` and `CITATION.cff`.  The `v1.0.0` tag and Zenodo archive remain at
-commit `2ad01a4`; later metadata edits live on `main`.
+The URL and version DOI for `v1.1.0` are in the manuscripts, cover letters,
+title pages, `README.md` and `CITATION.cff`.  The `v1.1.0` tag stays at commit
+`6046cab`; later metadata edits live on `main`.
 
 ## 6. Before publishing a new version
 

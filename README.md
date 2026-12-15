@@ -69,15 +69,14 @@ Additional commands and the full B experiment queue are in
 
 ## Citation
 
-This repository is archived on Zenodo under the concept DOI
-<https://doi.org/10.5281/zenodo.25230245>; cite the version record
-corresponding to release `v1.1.0` (the current version DOI is listed on the
-Zenodo record and in the GitHub release notes).  A suggested paper statement
-is:
+Version `v1.1.0` is archived at <https://doi.org/10.5281/zenodo.25234159>;
+the concept DOI for all versions is <https://doi.org/10.5281/zenodo.25230245>
+(version `v1.0.0` is archived at <https://doi.org/10.5281/zenodo.25230246>).
+A suggested paper statement is:
 
 ```text
 The code and data are available at https://github.com/xuejiahui47-spec/inverse-pinn-reliability
-(tag v1.1.0) and archived at the Zenodo version DOI.
+(tag v1.1.0) and archived at https://doi.org/10.5281/zenodo.25234159.
 ```
 
 Author metadata: Jiahui Xue, Xiamen University (ORCID:
