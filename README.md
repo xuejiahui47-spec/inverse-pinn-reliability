@@ -75,7 +75,8 @@ The code and data are available at https://github.com/xuejiahui47-spec/inverse-p
 (tag v1.0.0) and archived at https://doi.org/10.5281/zenodo.25230246.
 ```
 
-Author metadata: Jiahui Xue, Xiamen University.
+Author metadata: Jiahui Xue, Xiamen University (ORCID:
+<https://orcid.org/0009-0008-2008-2564>).
 
 ## License
 

@@ -6,8 +6,9 @@
 > version DOI <https://doi.org/10.5281/zenodo.25230246>,
 > concept DOI <https://doi.org/10.5281/zenodo.25230245>.
 > Zenodo record metadata was updated in place to list Jiahui Xue (Xiamen
-> University) as author; the version DOI is unchanged.  The `v1.0.0` tag still
-> points to commit `2ad01a4`; the corrected `CITATION.cff` lives on `main`.
+> University, ORCID 0009-0008-2008-2564) as author; the version DOI is
+> unchanged.  The `v1.0.0` tag still points to commit `2ad01a4`; the corrected
+> `CITATION.cff` lives on `main`.
 
 ## 0. What was prepared
 
