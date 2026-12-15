@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the archived release and the accompanying paper."
 title: "Code for inverse PINN reliability experiments"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-15"
 authors:
   - family-names: "Xue"
@@ -10,7 +10,6 @@ authors:
     orcid: "https://orcid.org/0009-0008-2008-2564"
 license: "MIT"
 repository-code: "https://github.com/xuejiahui47-spec/inverse-pinn-reliability"
-doi: "10.5281/zenodo.25230246"
 keywords:
   - physics-informed neural networks
   - inverse problems

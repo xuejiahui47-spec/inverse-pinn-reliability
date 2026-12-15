@@ -12,9 +12,12 @@ Code and lightweight results accompanying the inverse-PINN reliability papers:
 code/
   forward/                  # PINNsFormer forward source (Paper 1)
   inverse/                  # inverse runners, diagnostics, active design and analysis
+                              # (make_restart_figures.py generates Paper 3 figures)
 runs/                       # JSON and log results from the inverse experiments
 results/analysis/           # compact CSV/JSON/PDF analysis outputs
 figures/                    # vector figures used in the identifiability paper
+forward_release/            # self-contained Paper 1 forward benchmark archive
+                            # (code, tools, per-seed JSON logs; zipped)
 docs/REPRODUCING.md         # commands and environment notes
 docs/GITHUB_ZENODO.md       # GitHub release + Zenodo DOI steps
 ```
@@ -66,13 +69,15 @@ Additional commands and the full B experiment queue are in
 
 ## Citation
 
-The archived release is available at
-<https://doi.org/10.5281/zenodo.25230246> (v1.0.0; concept DOI
-`10.5281/zenodo.25230245`).  A suggested paper statement is:
+This repository is archived on Zenodo under the concept DOI
+<https://doi.org/10.5281/zenodo.25230245>; cite the version record
+corresponding to release `v1.1.0` (the current version DOI is listed on the
+Zenodo record and in the GitHub release notes).  A suggested paper statement
+is:
 
 ```text
 The code and data are available at https://github.com/xuejiahui47-spec/inverse-pinn-reliability
-(tag v1.0.0) and archived at https://doi.org/10.5281/zenodo.25230246.
+(tag v1.1.0) and archived at the Zenodo version DOI.
 ```
 
 Author metadata: Jiahui Xue, Xiamen University (ORCID:
