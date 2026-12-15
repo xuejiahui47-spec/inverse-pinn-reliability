@@ -49,8 +49,8 @@ never put the token in the repository.
 On the GitHub repository page:
 
 1. **Releases → Draft a new release**;
-2. Tag: `v1.0.0`;
-3. Title: `Code release v1.0.0`;
+2. Tag: `v1.1.0` (or the next version);
+3. Title: `Code release v1.1.0`;
 4. Publish release.
 
 ## 4. Connect Zenodo
@@ -62,7 +62,7 @@ On the GitHub repository page:
 5. Zenodo archives the release and assigns a DOI, for example
    `10.5281/zenodo.1234567`.
 
-Use the **version DOI** for `v1.0.0` in the paper; the concept DOI refers to all
+Use the **version DOI** for `v1.1.0` in the paper; the concept DOI refers to all
 versions.
 
 ## 5. Fill the DOI
