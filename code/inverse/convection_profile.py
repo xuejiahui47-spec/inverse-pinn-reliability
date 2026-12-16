@@ -1,26 +1,31 @@
 """Post-hoc sensitivity and fixed-field residual profile for convection."""
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-import torch
 
-ROOT = Path(__file__).resolve().parent.parent
-CODE = ROOT / "code"
+ROOT = Path(__file__).resolve().parents[2]
+CODE = ROOT / "code" / "inverse"
 sys.path.insert(0, str(CODE))
-
-from run_1d_reaction_fast import build_data, build_model
-from run_1d_convection_inverse import apply_hard_ic, exact_np
 
 RUNS = ROOT / "runs"
 FIGS = ROOT / "figures"
 TRUE_BETA = 5.0
+
+# Shared palette with the companion papers.
+K5 = "#356A97"
+FAIL = "#C0504D"
+MUTED = "#6F7782"
+GRID = "#DDE2E8"
+INK = "#26313D"
 
 
 def sensitivity_table():
@@ -43,6 +48,11 @@ def sensitivity_table():
 
 
 def residual_curve(seed: int):
+    import torch
+
+    from run_1d_reaction_fast import build_data, build_model
+    from run_1d_convection_inverse import apply_hard_ic
+
     ckpt_path = RUNS / f"inv_conv_core_k5_s{seed}.pt"
     ckpt = torch.load(ckpt_path, map_location="cpu")
     args = ckpt["args"]
@@ -84,40 +94,91 @@ def residual_curve(seed: int):
     }
 
 
-def main():
-    FIGS.mkdir(exist_ok=True)
-    sens = sensitivity_table()
-    curves = [residual_curve(s) for s in (0, 3)]
-    out = {"sensitivity": sens, "profiles": curves,
-           "note": "Network held fixed; this is a post-hoc fixed-field residual profile, not a full profile likelihood with weight re-optimization."}
-    (RUNS / "conv_profile_sensitivity.json").write_text(
-        json.dumps(out, indent=2), encoding="utf-8")
+def plot_profile(curves) -> None:
+    plt.rcParams.update({
+        "font.family": "DejaVu Sans",
+        "font.size": 9,
+        "axes.labelsize": 9,
+        "axes.titlesize": 9.5,
+        "xtick.labelsize": 8.4,
+        "ytick.labelsize": 8.4,
+        "legend.fontsize": 8.0,
+        "axes.edgecolor": "#5B6573",
+        "axes.linewidth": 0.8,
+        "xtick.color": INK,
+        "ytick.color": INK,
+        "text.color": INK,
+        "axes.labelcolor": INK,
+        "savefig.bbox": "tight",
+        "savefig.pad_inches": 0.04,
+        "mathtext.fontset": "dejavusans",
+    })
 
-    plt.rcParams.update({"font.size": 9, "figure.dpi": 150})
-    fig, ax = plt.subplots(figsize=(4.8, 3.2))
-    for c, color, marker in [
-        (curves[0], "#1f77b4", "o"),
-        (curves[1], "#d62728", "s"),
-    ]:
+    fig, ax = plt.subplots(figsize=(5.0, 3.55))
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.tick_params(length=3, width=0.8)
+    ax.grid(axis="y", color=GRID, linewidth=0.8, zorder=0)
+    ax.set_axisbelow(True)
+
+    for c, color, marker in [(curves[0], K5, "o"), (curves[1], FAIL, "s")]:
         ax.plot(c["betas"], np.maximum(c["residual"], 1e-12),
-                color=color, lw=1.5,
+                color=color, lw=1.8, zorder=3,
                 label=f"seed {c['seed']} (min at {c['min_beta']:.2f})")
-        ax.axvline(c["beta_hat"], color=color, lw=0.8, ls=":")
-    ax.axvline(TRUE_BETA, color="0.3", lw=1.0, ls="--", label="true beta=5")
+        ax.scatter([c["min_beta"]], [c["min_residual"]], s=34, color=color,
+                   edgecolor="white", linewidth=0.8, zorder=5)
+        if c["seed"] != curves[0]["seed"]:
+            ax.axvline(c["min_beta"], color=color, lw=1.0,
+                       ls=(0, (2, 2)), alpha=0.85, zorder=1)
+
+    ax.axvline(TRUE_BETA, color=MUTED, lw=1.0, ls=(0, (4, 3)), zorder=1,
+               label=r"true $\beta=5$")
     ax.set_yscale("log")
     ax.set_xlim(0.2, 6.0)
+    ax.set_ylim(1e-6, 1e5)
+    ax.set_xticks([1, 2, 3, 4, 5, 6])
     ax.set_xlabel(r"Trial wave speed $\beta$")
-    ax.set_ylabel(r"PDE residual mean")
-    ax.set_title("Fixed-field residual profile")
-    ax.legend(frameon=False, fontsize=7)
-    ax.grid(True, alpha=0.25, lw=0.6)
-    fig.tight_layout()
-    fig.savefig(FIGS / "fig7_convection_profile.pdf", bbox_inches="tight")
-    fig.savefig(FIGS / "fig7_convection_profile.png", dpi=300,
-                bbox_inches="tight")
-    print(json.dumps({"sensitivity": sens, "profiles": [
-        {k: v for k, v in c.items() if k not in ("betas", "residual")}
-        for c in curves]}, indent=2))
+    ax.set_ylabel("PDE residual mean")
+
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=3, frameon=False,
+               bbox_to_anchor=(0.5, 0.005), columnspacing=1.2,
+               handletextpad=0.45)
+    fig.subplots_adjust(left=0.14, right=0.98, top=0.97, bottom=0.27)
+    fig.savefig(FIGS / "fig7_convection_profile.pdf")
+    fig.savefig(FIGS / "fig7_convection_profile.png", dpi=300)
+    plt.close(fig)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--plot-only", action="store_true",
+                        help="redraw from runs/conv_profile_sensitivity.json")
+    args = parser.parse_args()
+
+    FIGS.mkdir(exist_ok=True)
+    if args.plot_only:
+        payload = json.loads(
+            (RUNS / "conv_profile_sensitivity.json").read_text(encoding="utf-8")
+        )
+        curves = payload["profiles"]
+    else:
+        sens = sensitivity_table()
+        curves = [residual_curve(s) for s in (0, 3)]
+        out = {
+            "sensitivity": sens,
+            "profiles": curves,
+            "note": ("Network held fixed; this is a post-hoc fixed-field "
+                     "residual profile, not a full profile likelihood with "
+                     "weight re-optimization."),
+        }
+        (RUNS / "conv_profile_sensitivity.json").write_text(
+            json.dumps(out, indent=2), encoding="utf-8")
+        print(json.dumps({"sensitivity": sens, "profiles": [
+            {k: v for k, v in c.items() if k not in ("betas", "residual")}
+            for c in curves]}, indent=2))
+
+    plot_profile(curves)
 
 
 if __name__ == "__main__":
