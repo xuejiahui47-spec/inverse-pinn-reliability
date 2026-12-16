@@ -203,7 +203,7 @@ def main() -> None:
     plt.close(fig)
 
     # ---- Figure 3: final data loss vs parameter error -----------------
-    fig, ax = plt.subplots(figsize=(5.8, 4.25))
+    fig, ax = plt.subplots(figsize=(5.8, 3.95))
     style(ax, grid_axis="both")
     ax.axhspan(20, 250, color=FAIL, alpha=0.055, zorder=0)
     ax.axhline(20, color=MUTED, ls=(0, (4, 3)), lw=1.0, zorder=1)
@@ -237,9 +237,9 @@ def main() -> None:
                                 shrinkA=1, shrinkB=2))
     handles, labels = ax.get_legend_handles_labels()
     fig.legend(handles, labels, frameon=False, fontsize=7.0, ncol=2,
-               loc="lower center", bbox_to_anchor=(0.5, 0.005),
+               loc="lower center", bbox_to_anchor=(0.5, 0.01),
                columnspacing=1.4, handletextpad=0.35)
-    fig.subplots_adjust(left=0.13, right=0.98, top=0.97, bottom=0.33)
+    fig.subplots_adjust(left=0.13, right=0.98, top=0.97, bottom=0.285)
     fig.savefig(FIGS / "fig3_inverse_data_failure.pdf")
     fig.savefig(FIGS / "fig3_inverse_data_failure.png", dpi=300)
     plt.close(fig)
